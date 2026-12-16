@@ -84,8 +84,8 @@ class UploadError(ValueError):
     """A user-facing message safe to show in the upload panel."""
 
 
-def extract(files):
-    """Return page-aware passages. Reject the whole batch on invalid input."""
+def extract(files, *, page_text=None):
+    """Return passages and optionally preserve each page's text, including blank pages."""
     if not 1 <= len(files) <= MAX_FILES:
         raise UploadError(f"Choose between 1 and {MAX_FILES} PDFs.")
     split = RecursiveCharacterTextSplitter(
@@ -93,6 +93,7 @@ def extract(files):
         keep_separator="end",
     )
     passages, seen, names, pages, skipped = [], set(), set(), 0, 0
+    documents = {}
     for filename, data in files:
         name = re.sub(r"[\x00-\x1f]+", "", re.split(r"[/\\]", filename)[-1])[:150]
         if not name.lower().endswith(".pdf") or b"%PDF-" not in data[:1024]:
@@ -106,6 +107,7 @@ def extract(files):
         if name.casefold() in names:
             raise UploadError("Two different PDFs have the same name. Rename one before uploading.")
         names.add(name.casefold())
+        documents[name] = []
         start = len(passages)
         try:
             reader = PdfReader(io.BytesIO(data), strict=False)
@@ -123,6 +125,8 @@ def extract(files):
                     if rows and rows[-1].startswith("Further reading"):
                         rows.pop()
                 text = re.sub(r"\s+", " ", " ".join(rows)).strip()
+                if page_text is not None:
+                    documents[name].append(text)
                 if not text:
                     skipped += 1
                     continue
@@ -137,6 +141,8 @@ def extract(files):
             raise UploadError("One PDF could not be read. Check the file or export a fresh copy.") from None
         if len(passages) == start:
             raise UploadError("A PDF has no selectable text. Run OCR on scanned pages first.")
+    if page_text is not None:
+        page_text.update(documents)
     return passages, pages, skipped
 
 

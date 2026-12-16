@@ -18,7 +18,7 @@ On Linux or macOS, use `python3.13 -m venv .venv` and substitute `.venv/bin/pyth
 
 ## Deploy on Streamlit Community Cloud
 
-1. Use **this folder** as the root of a GitHub repository. Include `app.py`, `answers.py`, `search.py`, `style.css`, `book.svg`, `requirements.txt`, `sample/`, `tests/`, the README, launcher, `.gitignore` and `.streamlit/config.toml`. The sample PDF is required. Keep `.venv`, personal PDFs and actual secrets out of Git.
+1. Use **this folder** as the root of a GitHub repository. Include `app.py`, `answers.py`, `search.py`, `style.css`, `paperdesk-logo.png`, `reading-landscape.png`, `requirements.txt`, `sample/`, `tests/`, the README, launcher, `.gitignore` and `.streamlit/config.toml`. The sample PDF is required. Keep `.venv`, personal PDFs and actual secrets out of Git.
 2. In [Streamlit Community Cloud](https://share.streamlit.io/), choose **Create app**, select the repository and branch, then set the main file to `app.py`. Select Python **3.13** in Advanced settings. Choose visibility appropriate for your audience. [Deployment guide](https://docs.streamlit.io/deploy/streamlit-community-cloud/deploy-your-app/deploy)
 3. Leave secrets blank for the key-free version. Choose **Deploy**. Try “What does rank control?” and open the first source. It should point to page 2 of the guide.
 4. If the hosting service cannot download the model, the app uses keyword search. Select **Retry semantic search** when the connection recovers.
@@ -35,7 +35,9 @@ The default model is [Llama 3.2 3B Instruct](https://developers.cloudflare.com/w
 
 - The Streamlit server reads uploads with pypdf. LangChain splits each page separately. Text-only PDFs work best. Use OCR before uploading scans. The limits are 5 files, 10 MB per file, 100 total pages and 500 chunks.
 - The first question downloads and verifies about 23 MB of public [MiniLM weights](https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2) and a tokenizer. ONNX Runtime computes 384-dimensional vectors on the CPU. FAISS ranks the normalized vectors along with keyword matches. English retrieval is the primary use case.
-- The model is shared across sessions. Uploaded text, the vector index and the last 30 turns belong to one session. Changing files clears the chat and rebuilds the index on the next question. **New chat** keeps the current PDFs and index. Remove all uploads to return to the sample. **Save reading notes** exports plain text with the source passages.
+- Choose **Add PDFs** to start a library. Click a document or the page count in the question box to read extracted text. In **View sources**, click a page number to see the cited passage in context. Download the PDF from the reader for the original layout and figures.
+- **Save** keeps an answer and its sources in **Saved** for this session. **Download notes** exports the current chat or the saved answers, depending on which tab is open. **New chat** keeps the selected PDFs, index and saved answers.
+- The model is shared across sessions. The documents, vector index, saved answers and last 30 chat turns belong to one session. **Manage PDFs** lets you add or remove files. Changing the selection clears the chat and saved answers. Download your notes before switching documents or closing the session. Remove all uploads to return to the sample.
 - The app does not intentionally save uploaded documents to disk. On a hosted deployment, the Streamlit host processes them. AI mode sends the question, up to three recent turns, source filenames, page numbers and retrieved passages to Cloudflare. Use only documents you have permission to process. Avoid confidential files on a public demo.
 
 ## Test
