@@ -1,0 +1,13 @@
+<svg class="book" viewBox="0 0 240 122" width="216" height="110" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Open book with a ribbon bookmark">
+  <ellipse cx="117" cy="106" rx="86" ry="6" fill="#e5ece1"/>
+  <g stroke="#194d3c" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M30 39Q76 26 118 49Q159 28 206 39L214 97Q161 91 121 108Q77 91 24 97Z" fill="#147151" stroke-width="2"/>
+    <path d="M35 36Q79 26 118 48Q162 27 202 35L208 91Q164 87 121 104Q74 87 30 91Z" fill="#c3dfbd" stroke-width="1.7"/>
+    <path d="M41 31Q85 18 118 45L120 102Q78 81 34 87Z" fill="#fffdf0" stroke-width="1.7"/>
+    <path d="M118 45Q152 18 196 31L202 87Q159 81 120 102Z" fill="#f2f7e6" stroke-width="1.7"/>
+    <path d="M54 47Q81 42 104 55M53 56Q79 51 104 64M52 65Q69 62 87 67M132 55Q154 40 182 46M133 64Q155 49 182 55M134 73Q145 65 157 64" stroke="#86a18c" stroke-width="2" fill="none"/>
+    <path d="M163 74L165 102L173 95L181 100L178 72Z" fill="#efae4f" stroke-width="1.4"/>
+    <path d="M117 6L120 17L130 20L120 23L117 34L114 23L104 20L114 17Z" fill="#f5be5a" stroke-width="1.5"/>
+    <path d="M84 10L90 19M146 19L153 12M16 60L10 54M221 59L229 55" stroke-width="2"/>
+  </g>
+</svg>

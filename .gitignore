@@ -1,0 +1,13 @@
+.streamlit/secrets.toml
+.env*
+.venv/
+env/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.onnx
+*.log
+.idea/
+.vscode/
+*.pdf
+!sample/LoRA field guide.pdf
