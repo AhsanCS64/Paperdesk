@@ -16,6 +16,29 @@
 }
 [data-testid="stHeader"] { background: transparent; pointer-events: none; }
 [data-testid="stHeader"] button, [data-testid="stToolbar"] { pointer-events: auto; }
+
+/* Give Streamlit's actions their own row above the workspace navigation. */
+@media screen {
+  [data-testid="stAppViewContainer"] > :has(> [data-testid="stHeader"] :is(
+    [data-testid="stToolbarActions"] button,
+    [data-testid="stAppDeployButton"],
+    [data-testid="stMainMenuButton"]
+  )) {
+    display: flex;
+    flex-direction: column;
+
+    & > [data-testid="stHeader"] {
+      position: relative;
+      flex-shrink: 0;
+    }
+
+    & > [data-testid="stMain"] {
+      position: static;
+      flex: 1;
+      min-height: 0;
+    }
+  }
+}
 [data-testid="stMain"] button p, [data-testid="stSidebar"] button p,
 [data-testid="stDialog"] button p { font: 500 14px/1.4 var(--ui); }
 button [data-testid="stIconMaterial"] { font-size: 19px; }
